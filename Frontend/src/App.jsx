@@ -103,10 +103,8 @@ function App() {
 
       setConnectionStatus('Waking backend');
       try {
-        await fetch(BACKEND_STATUS_URL, {
-          cache: 'no-store',
-          mode: 'no-cors',
-        });
+        const response = await fetch(BACKEND_STATUS_URL, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`Backend returned HTTP ${response.status}`);
       } catch {
         if (sessionRef.current !== sessionId) return;
         setConnectionStatus('Error');

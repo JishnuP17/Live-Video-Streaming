@@ -10,7 +10,7 @@ logger = logging.getLogger("live_video_streaming")
 app = FastAPI(title="Live Video Streaming API")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=["https://streaming-hg2tkf1r6-jishnup17.vercel.app"],
     allow_credentials=True,
     allow_methods=["GET"],
     allow_headers=["*"],
