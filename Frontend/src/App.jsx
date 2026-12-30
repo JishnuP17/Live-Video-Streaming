@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-const WEBSOCKET_URL = 'ws://localhost:8000/video';
+const WEBSOCKET_URL = 'wss://live-video-streaming-vlam.onrender.com/video';
+const BACKEND_STATUS_URL = 'https://live-video-streaming-vlam.onrender.com/status';
 const FRAME_INTERVAL_MS = 100;
 
 function StatusPill({ label, value, active }) {
@@ -100,6 +101,20 @@ function App() {
       setCameraActive(true);
       setCameraStarting(false);
 
+      setConnectionStatus('Waking backend');
+      try {
+        await fetch(BACKEND_STATUS_URL, {
+          cache: 'no-store',
+          mode: 'no-cors',
+        });
+      } catch {
+        if (sessionRef.current !== sessionId) return;
+        setConnectionStatus('Error');
+        setErrorMessage('Could not reach the hosted backend. Check your internet connection and try again.');
+        return;
+      }
+
+      if (sessionRef.current !== sessionId) return;
       setConnectionStatus('Connecting');
       let socket;
       try {
